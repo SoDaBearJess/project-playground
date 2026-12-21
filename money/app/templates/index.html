@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+</head>
+<body>
+
+  <header>
+    <h1>{{ title }}</h1>
+    <nav>
+      <a href="/">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Expenses</h2>
+    <!-- <ul>
+      {% for e in expenses %}
+        <li>{{ e.name }}: ${{ "%.2f"|format(e.amount) }}</li>
+      {% endfor %}
+    </ul> -->
+
+    <p>Total: ${{ "%.2f"|format(total) }}</p>
+  </main>
+
+  <footer>
+    <small>Local only. Nothing leaves this computer.</small>
+  </footer>
+
+</body>
+</html>

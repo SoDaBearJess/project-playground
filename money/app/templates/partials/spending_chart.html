@@ -1,0 +1,16 @@
+<h2>Spending by category ({{ month }})</h2>
+{% if values %}
+  <div class="chart-wrap"><canvas id="spendChart"></canvas></div>
+  <script>
+    new Chart(document.getElementById("spendChart"), {
+      type: "doughnut",
+      data: {
+        labels: {{ labels|tojson }},
+        datasets: [{ data: {{ values|tojson }} }]
+      },
+      options: { plugins: { legend: { position: "right" } } }
+    });
+  </script>
+{% else %}
+  <p>No spending this month.</p>
+{% endif %}

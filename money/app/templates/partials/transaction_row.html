@@ -1,0 +1,19 @@
+<tr id="row-{{ t.id }}">
+  <td>{{ t.date }}</td>
+  <td>{{ t.description }}</td>
+  <td class="num {{ 'neg' if t.amount_cents < 0 else 'pos' }}">{{ t.amount_cents|money }}</td>
+  <td>
+    {# Changing the dropdown POSTs, and the server replies with this same row #}
+    <select name="category_id"
+            hx-post="/transactions/{{ t.id }}/category"
+            hx-target="#row-{{ t.id }}"
+            hx-swap="outerHTML">
+      {% if t.category_id is none %}
+        <option value="" selected disabled>Uncategorized</option>
+      {% endif %}
+      {% for c in categories %}
+        <option value="{{ c.id }}" {{ 'selected' if c.id == t.category_id }}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </td>
+</tr>
